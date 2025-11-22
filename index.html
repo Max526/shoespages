@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>弘盛皮鞋廠 HS HUNG SHENG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="弘盛皮鞋廠 HS HUNG SHENG－台南在地手工皮鞋品牌，專業制服鞋與紳士皮鞋製造。" />
+  <style>
+
+    /* 影片卡片 */
+.event-video-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 比例 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.event-video-wrap iframe,
+.event-video-wrap video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+}
+
+
+    /* 活動紀錄區塊 */
+#events {
+  margin-top: 3rem;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.6rem;
+}
+
+.event-card {
+  background: #ffffff;
+  border-radius: 1.2rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+}
+
+.event-img-wrap {
+  width: 100%;
+  height: 180px;         /* 固定高度讓版面整齊 */
+  overflow: hidden;
+}
+
+.event-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* 自動裁切不變形 */
+  display: block;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.event-card:hover .event-img-wrap img {
+  transform: scale(1.05);
+  opacity: 0.95;
+}
+
+.event-body {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.event-meta {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9a8465;
+  margin-bottom: 0.3rem;
+}
+
+.event-body h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  color: #3a2b1d;
+}
+
+.event-body p {
+  font-size: 0.9rem;
+  color: #514132;
+  line-height: 1.6;
+}
+
+    /* 兩欄排版 */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* 品牌故事右側自動輪播框 */
+.about-slideshow {
+  position: relative;
+  width: 100%;
+  height: 250px;   /* ⭐ 若要更小可改為 220px、240px */
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* 3 張圖疊在同一層 */
+.about-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: fadeSlide 9s infinite;
+}
+
+.about-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* ⭐ 不變形、切邊，品牌等級效果 */
+  border-radius: 1rem;
+}
+
+/* 第 1 張 → 0s */
+.about-slide:nth-child(1) { animation-delay: 0s; }
+/* 第 2 張 → 3s */
+.about-slide:nth-child(2) { animation-delay: 3s; }
+/* 第 3 張 → 6s */
+.about-slide:nth-child(3) { animation-delay: 6s; }
+
+/* 淡入淡出動畫 */
+@keyframes fadeSlide {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  33% { opacity: 1; }
+  43% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* RWD：手機螢幕變單欄 */
+@media (max-width: 768px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .about-slideshow {
+    height: 220px; /* 手機版自動變較小 */
+  }
+}
+
+/* 讓產品卡片看起來可點擊 */
+.product-card {
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 1rem;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+
+.product-card:hover .product-img-wrap img {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.product-img-wrap img {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 查看更多 */
+.more-tag {
+  margin-top: 0.6rem;
+  color: #b45a00;
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.product-card:hover .more-tag {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", system-ui, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      color: #222;
+      background: #f4f1eb;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ---- NAV ---- */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: linear-gradient(to bottom, rgba(9, 12, 22, 0.92), rgba(9, 12, 22, 0.05));
+      color: #f6f3ea;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.4rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .nav-left img {
+      height: 40px;
+      border-radius: 0.6rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      background: #fff;
+    }
+
+    .brand-zh {
+      font-size: 0.95rem;
+      letter-spacing: 0.22em;
+      font-weight: 700;
+    }
+
+    .brand-en {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      border-color: #f0d9a2;
+    }
+
+    /* ---- HERO ---- */
+
+    .hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,0.35), transparent 55%),
+        radial-gradient(circle at 80% 80%, #a46a42 0%, #130f1b 62%);
+      color: #f9f6ef;
+      display: flex;
+      align-items: center;
+      padding: 5rem 1.4rem 3.2rem;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: "Noto Serif TC", "Times New Roman", serif;
+      font-size: 2.55rem;
+      letter-spacing: 0.18em;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-sub {
+      font-size: 1.02rem;
+      max-width: 30rem;
+      opacity: 0.92;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .tag-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(245, 225, 190, 0.55);
+      padding: 0.18rem 0.9rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease-out;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: #f3e0b2;
+      color: #402a1a;
+      border-color: #f3e0b2;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.35);
+    }
+
+    .btn-primary:hover {
+      background: #f7e8c7;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      color: #f6f0e3;
+      border-color: rgba(243, 224, 191, 0.6);
+      background: rgba(0,0,0,0.1);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0,0,0,0.24);
+    }
+
+    .hero-card {
+      background: rgba(248, 244, 236, 0.97);
+      color: #24201a;
+      border-radius: 1.8rem;
+      padding: 1.7rem 1.6rem 1.4rem;
+      box-shadow: 0 26px 45px rgba(0,0,0,0.45);
+      max-width: 360px;
+      margin-left: auto;
+    }
+
+    .hero-card img {
+      width: 150px;
+      display: block;
+      margin: 0 auto 1rem;
+    }
+
+    .hero-card h3 {
+      font-family: "Noto Serif TC", "Times New Roman", serif;
+      font-size: 1rem;
+      letter-spacing: 0.25em;
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card p {
+      font-size: 0.86rem;
+      text-align: center;
+      color: #6e5a3c;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-meta {
+      font-size: 0.78rem;
+      text-align: center;
+      color: #9b8765;
+      margin-top: 0.4rem;
+    }
+
+    /* ---- MAIN LAYOUT ---- */
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.4rem 1.4rem 3.6rem;
+      background: #f4f1eb;
+    }
+
+    section {
+      margin-bottom: 3.4rem;
+    }
+
+    .section-title {
+      font-family: "Noto Serif TC", "Times New Roman", serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.18em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #7a6c57;
+      margin-bottom: 1.6rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2.3rem;
+      align-items: start;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1.3rem;
+      padding: 1.5rem 1.6rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.6rem;
+      color: #5c4028;
+    }
+
+    .card p, .card li {
+      font-size: 0.9rem;
+      color: #43372a;
+    }
+
+    .list-dot {
+      margin-left: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    .list-dot li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ---- PRODUCTS ---- */
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 1.4rem;
+      padding: 1.3rem 1.3rem 1.1rem;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.09);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .product-img-wrap {
+      border-radius: 1rem;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+      background: #f2f2f2;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .product-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9a8563;
+      margin-bottom: 0.2rem;
+    }
+
+    .product-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.3rem;
+      color: #3a2b1d;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+      color: #514132;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-meta {
+      font-size: 0.82rem;
+      color: #9a8972;
+      margin-top: auto;
+    }
+
+    /* ---- CONTACT ---- */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2.2rem;
+    }
+
+    .contact-info p {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: #3a3127;
+    }
+
+    .contact-info span.label {
+      display: inline-block;
+      min-width: 5em;
+      font-weight: 600;
+      color: #5c4028;
+    }
+
+    form {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+      display: block;
+      color: #5c4028;
+    }
+
+    input, textarea {
+      width: 100%;
+      border-radius: 0.7rem;
+      border: 1px solid #d3c6af;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.88rem;
+      background: #fbf8f1;
+      color: #332920;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #b8925c;
+      box-shadow: 0 0 0 1px rgba(184,146,92,0.2);
+      background: #fff;
+    }
+
+    /* ---- FOOTER ---- */
+
+    footer {
+      background: #120f10;
+      color: #f2ede4;
+      padding: 1.2rem 1.4rem 1.6rem;
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.7rem;
+      opacity: 0.9;
+    }
+
+    /* ---- RWD ---- */
+
+    @media (max-width: 840px) {
+      nav ul {
+        display: none; /* 簡單起見：手機版隱藏導覽，可之後改漢堡選單 */
+      }
+
+      .hero-inner,
+      .two-col,
+      .contact-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+
+      .hero {
+        padding-top: 5.2rem;
+      }
+
+      .hero-card {
+        margin: 1.4rem auto 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 導覽列 -->
+  <header>
+    <div class="nav-container">
+      <div class="nav-left">
+        <img src="弘盛.jpg" alt="HS Hung Sheng 弘盛皮鞋 Logo" />
+        <div>
+          <div class="brand-zh">弘盛皮鞋廠</div>
+          <div class="brand-en">HS HUNG SHENG</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">品牌故事</a></li>
+          <li><a href="#products">精選鞋款</a></li>
+          <li><a href="#service">訂製服務</a></li>
+          <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">TAIWAN HANDMADE · HS HUNG SHENG</div>
+        <h1 class="hero-title">讓每一步，成為體面登場</h1>
+        <p class="hero-sub">
+          從鞋楦、內裡到每一道車縫線，弘盛皮鞋廠以職人標準打造每一雙鞋。
+          我們專注制服鞋與紳士皮鞋，讓專業與舒適，安穩地落在你的每一步。
+        </p>
+        <div class="hero-tags">
+          <span class="tag-pill">MIT 手工製鞋</span>
+          <span class="tag-pill">制服鞋指定廠</span>
+          <span class="tag-pill">真皮舒適機能</span>
+        </div>
+        <div class="hero-cta">
+          <a href="#products" class="btn-primary">瀏覽精選鞋款</a>
+          <a href="#contact" class="btn-ghost">預約試穿 / 團體報價</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <img src="弘盛.jpg" alt="HS Hung Sheng Logo" />
+        <h3>HS HUNG SHENG</h3>
+        <p>弘盛皮鞋廠 · Tainan</p>
+        <p>制服鞋 · 紳士皮鞋 · 客製服務</p>
+        <div class="hero-meta">
+          統編 06613218 · 臺南市新市區永就里永就41號
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <!-- 品牌故事 -->
+<section id="about">
+  <h2 class="section-title">品牌故事</h2>
+
+  <div class="two-col">
+
+    <!-- 左邊文字 -->
+    <div>
+      <p>
+        弘盛皮鞋的起源，要從 45 年前的一位小學徒說起。那時，創辦人自農村來到城市，
+        在高級男鞋工匠門下學習製鞋，從選皮、修楦、裁切到手工車縫，
+        一步一步地把對鞋的要求變成一輩子的專業。
+      </p>
+      <p>
+        弘盛皮鞋廠（HS HUNG SHENG）扎根於臺南新市區，早年以代工制服鞋與工作鞋起家，
+        多年累積的經驗讓我們在「舒適」與「耐用」之間取得極佳平衡。
+        不論是醫護、學生、上班族或服務業，我們希望每一雙鞋，
+        都能在你的日常生活中帶來踏實的信賴感。
+      </p>
+    </div>
+
+    <!-- 右邊：同一個框自動輪換 3 張圖片 -->
+    <div class="about-slideshow">
+      <div class="about-slide fade"><img src="IMG_7256.JPG" alt=""></div>
+      <div class="about-slide fade"><img src="IMG_7257.JPG" alt=""></div>
+      <div class="about-slide fade"><img src="封面.jpg" alt=""></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 精選鞋款 -->
+<section id="products">
+  <h2 class="section-title">精選鞋款</h2>
+  <p class="section-subtitle">以下鞋款為弘盛實際生產之制服鞋與紳士鞋樣式，亦可依需求調整細節。</p>
+
+  <div class="product-grid">
+
+    <!-- 白色魔鬼氈制服鞋（點擊跳轉 white.html） -->
+    <a href="white.html" class="product-card" style="text-decoration:none;color:inherit;">
+      <div class="product-img-wrap">
+        <img src="白鞋.JPG" alt="白色魔鬼氈制服鞋 弘盛皮鞋廠" />
+      </div>
+      <div class="product-tag">Uniform · Slip-on</div>
+      <h3>白色魔鬼氈制服鞋（型號 727）</h3>
+      <p>
+        為醫護、餐飲與實驗室環境設計的白色制服鞋，採用魔鬼氈設計方便穿脫，
+        鞋面易清潔，搭配柔軟內裡與防滑鞋底，適合長時間站立與走動。
+      </p>
+      <div class="product-meta">
+        型號：727　|　顏色：白
+      </div>
+    </a>
+
+    <!-- 黑色綁帶皮鞋（點擊跳轉 black.html） -->
+    <a href="black.html" class="product-card" style="text-decoration:none;color:inherit;">
+      <div class="product-img-wrap">
+        <img src="皮鞋(黑).JPG" alt="黑色綁帶皮鞋 弘盛皮鞋廠" />
+      </div>
+      <div class="product-tag">Business · Lace-up</div>
+      <h3>黑色紳士/休閒皮鞋（型號 2125）</h3>
+      <p>
+        以沉穩黑色真皮搭配包覆性良好的鞋型，兼具正式與舒適，
+        適合作為上班族、學生制服鞋或儀隊、樂團演出鞋。
+      </p>
+      <div class="product-meta">
+        型號：2125　|　顏色：黑
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+        <!-- 可保留一張未來再加新鞋款 -->
+        <article class="product-card">
+          <div class="product-tag">Coming Soon</div>
+          <h3>客製化專屬鞋款</h3>
+          <p>
+            若您有特定顏色、鞋跟高度、鞋帶樣式或品牌識別需求（如繡字、壓印 Logo），
+            弘盛亦可依照您的設定客製開發，適合企業制服與活動專案。
+          </p>
+          <div class="product-meta">
+            歡迎透過下方表單或電話洽詢客製細節與交期。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 訂製服務 -->
+    <section id="service">
+      <h2 class="section-title">訂製與合作服務</h2>
+      <p class="section-subtitle">制服鞋、團體訂購、品牌代工，皆可由工廠端直接對接。</p>
+
+      <div class="two-col">
+        <div>
+          <p>
+            我們提供單一雙客製到大批量生產的彈性方案，包含鞋色、鞋面設計、鞋跟高度、
+            鞋墊機能與包裝方式皆可討論。無論是學校、醫院、旅宿品牌或企業單位，
+            都能在合理交期內取得穩定品質的鞋款。
+          </p>
+          <ul class="list-dot" style="margin-top:0.4rem;">
+            <li>學校與醫療院所制服鞋規格訂製。</li>
+            <li>飯店、餐飲與服務業人員鞋款整體規劃。</li>
+            <li>活動禮品鞋、演出鞋與形象專案鞋款。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>合作流程</h3>
+          <ol class="list-dot" style="list-style-type:decimal;">
+            <li>初步諮詢：說明使用情境、預估數量與預算範圍。</li>
+            <li>款式建議：提供合適鞋型與材質樣本，並估算交期。</li>
+            <li>試穿與調整：安排樣品試穿，微調鞋號、鞋寬與細節。</li>
+            <li>確認下單：確認合約與規格後排程生產，完工後統一出貨。</li>
+          </ol>
+          <p style="font-size:0.84rem;color:#766550;margin-top:0.5rem;">
+            若有特殊作業環境（如防滑、防油、抗靜電等需求），
+            亦可於洽談時提出，我們將提供相對應鞋底與材質建議。
+          </p>
+        </div>
+      </div>
+    </section>
+<!-- 活動紀錄 -->
+<section id="events">
+  <h2 class="section-title">活動紀錄</h2>
+  <p class="section-subtitle">
+    擺攤、展售、校園制服鞋說明會，這些都是弘盛走進現場、認識更多腳步的時刻。
+  </p>
+
+  <div class="event-grid">
+
+  <!-- 活動影片卡片 -->
+<article class="event-card">
+  <div class="event-video-wrap">
+<div class="event-video-wrap">
+  <video controls>
+    <source src="FDownloader.Net_AQPBUHqI_2xYWobzS3E76uRKzREy9_y6AB45hBEGTTowPosum5uYVmvXJvcnsozGj21KNESrZTmrHbest3sj0nYL_720p_(HD).mp4" type="video/mp4">
+  </video>
+</div>
+  </div>
+
+  <div class="event-body">
+    <div class="event-meta">2014 / 10 · 攝影紀錄</div>
+    <h3>弘盛皮鞋製作過程紀錄</h3>
+    <p>
+      透過影片記錄弘盛在製鞋、現場服務、MIT認證與擺攤過程中的真實片段，
+      讓大家更清楚看到鞋子從製作到穿在腳上的每一步用心。
+    </p>
+  </div>
+</article>
+
+
+
+    <!-- 單一活動卡片 1 -->
+    <article class="event-card">
+      <div class="event-img-wrap">
+        <img src="IMG_7259.JPG" alt="照片">
+      </div>
+      <div class="event-body">
+        <div class="event-meta">2013 / 2 · 弘盛皮鞋展覽攤位</div>
+        <h3>皮鞋介紹與試穿活動</h3>
+        <p>
+          在展覽現場，我們帶來多款制服鞋與皮鞋，讓大家可以近距離體驗弘盛對鞋型、皮料與舒適度的堅持。透過試穿與現場諮詢，我們希望讓更多人認識來自臺南、做了 40 多年鞋子的弘盛皮鞋。
+        </p>
+      </div>
+    </article>
+
+    <!-- 單一活動卡片 2 -->
+    <article class="event-card">
+      <div class="event-img-wrap">
+        <img src="IMG_7258.JPG" alt="照片">
+      </div>
+      <div class="event-body">
+        <div class="event-meta">2013 / 02 · MIT證書</div>
+        <h3>通過臺灣製MIT微笑產品驗證</h3>
+        <p>
+          現場展示多款通過「MIT 微笑產品驗證」的弘盛鞋款，讓民眾能直接體驗臺灣製造的品質與舒適度，認識一雙好鞋背後的細節與堅持。
+        </p>
+      </div>
+    </article>
+
+    <!-- 單一活動卡片 3 -->
+    <article class="event-card">
+      <div class="event-img-wrap">
+        <img src="IMG_7265.JPG" alt="活動照片">
+      </div>
+      <div class="event-body">
+        <div class="event-meta">2013 / 8 ·女性品牌LOGO </div>
+        <h3>弘盛皮鞋前身的LOGO</h3>
+        <p>
+為了讓品牌形象更符合現今消費者對於「專業、安全、信賴」的期待，
+我們以早期弘盛的 Logo 為基礎，進行了視覺更新。
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+    <!-- 聯絡我們 -->
+    <section id="contact">
+      <h2 class="section-title">聯絡我們</h2>
+      <p class="section-subtitle">歡迎預約試穿、詢問報價或洽談 OEM／團體合作。</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><span class="label">公司名稱</span>弘盛皮鞋廠 HS HUNG SHENG</p>
+          <p><span class="label">統一編號</span>06613218</p>
+          <p><span class="label">電話</span>065982159</p>
+          <p><span class="label">Email</span>madkid0526@gmail.com</p>
+          <p><span class="label">地址</span>臺南市新市區永就里永就41號</p>
+          <div style="margin:0.7rem 0 0.4rem;">
+            <iframe src="https://www.google.com/maps/embed?pb=!4v1763809340178!6m8!1m7!1s9TSl0RWzRErJAvG9gH871w!2m2!1d23.06337145285402!2d120.3014835647641!3f337.0123061764031!4f2.1966476996365714!5f0.7820865974627469"
+              width="100%" height="230"
+              style="border:0;border-radius:0.9rem;"
+              allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <p style="font-size:0.84rem;color:#7a6c57;">
+            ※ 工廠現場作業繁忙，建議先以電話或表單預約，再安排專人接待試穿或洽談。
+          </p>
+        </div>
+
+<div class="card">
+  <h3 style="font-size:1rem;letter-spacing:0.18em;margin-bottom:0.8rem;">
+    線上詢價 / 試穿預約
+  </h3>
+
+  <form action="contact.php" method="post">
+    <div>
+      <label for="name">姓名 / 公司名稱</label>
+      <input id="name" name="name" type="text" required
+             placeholder="例如：王先生、OO股份有限公司" />
+    </div>
+    <div>
+      <label for="phone">聯絡電話</label>
+      <input id="phone" name="phone" type="tel" required
+             placeholder="例如：09xx-xxx-xxx" />
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required
+             placeholder="例如：example@mail.com" />
+    </div>
+    <div>
+      <label for="msg">需求說明</label>
+      <textarea id="msg" name="message" required
+                placeholder="請簡單說明鞋款用途、預估數量與期望交期…"></textarea>
+    </div>
+    <button type="submit" class="btn-primary"
+            style="border:none;margin-top:0.3rem;">
+      送出訊息
+    </button>
+    <p style="font-size:0.76rem;color:#9b8a72;margin-top:0.4rem;">
+      ※ 表單送出後，我們會於上班時間以電話或 Email 回覆您。
+    </p>
+  </form>
+</div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> 弘盛皮鞋廠 HS HUNG SHENG. All rights reserved.</div>
+      <div>Made in Tainan · Crafted for Every Step</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
